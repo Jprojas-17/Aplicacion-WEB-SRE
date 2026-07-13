@@ -7,11 +7,19 @@ from .models import TarjetaRFID, RegistroAcceso
 # Tu vista home adaptada para manejar el formulario y las tarjetas
 def home(request):
     if request.method == 'POST':
-        # Guardar nueva tarjeta desde el formulario HTML
-        uid = request.POST.get('uid_tarjeta')
-        nombre = request.POST.get('nombre_usuario')
-        if uid and nombre:
-            TarjetaRFID.objects.create(codigo_uid=uid.upper(), nombre_usuario=nombre)
+        action = request.POST.get('action')
+        if action == 'add':
+            
+            # Guardar nueva tarjeta desde el formulario HTML
+            uid = request.POST.get('uid_tarjeta')
+            nombre = request.POST.get('nombre_usuario')
+            if uid and nombre:
+                TarjetaRFID.objects.create(codigo_uid=uid.upper(), nombre_usuario=nombre)
+        elif action == 'delete':
+            tarjeta_id = request.POST.get('tarjeta_id')
+            if tarjeta_id:
+                # Busca la tarjeta por el ID que seleccionaste en el menú desplegable y la borra
+                TarjetaRFID.objects.filter(id=tarjeta_id).delete()
         
         # Redirige a la vista 'home' para limpiar el formulario tras guardar
         return redirect('home') 

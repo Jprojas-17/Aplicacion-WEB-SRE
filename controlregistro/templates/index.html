@@ -127,8 +127,55 @@
     <div class="b-example-divider"></div>
     <!--Botones para agregar o eliminar-->
     <div class="d-flex gap-2 justify-content-center py-5">
-        <button class="btn btn-info rounded-pill px-3" type="button">Agregar nuevo usuario</button> 
-        <button class="btn btn-info rounded-pill px-3" type="button">Eliminar</button>
+        <button  class="btn btn-info rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modal-add" type="button">Agregar nuevo usuario</button> 
+        <button  class="btn btn-info rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modal-delete" type="button">Eliminar</button>
+    </div>
+    <!--MODAL DE AGREGAR USUARIO-->
+    <div class="modal fade modal-sheet p-4 py-md-5" tabindex="-1" role="dialog" id="modal-add">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header p-5 pb-4 border-bottom-0">
+                    <h1 class="fw-bold mb-0 fs-2">Agrega nuevo usuario (Tarjeta NFC) </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-5 pt-0">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="form-floating mb-3">
+                            <input type="hidden" name="action" value="add">
+                            <input type="text" class="form-control rounded-3" id="floatingInput" placeholder="Sancho Pancho" name="nombre_usuario"> <label for="floatingInput">Nombre de usuario</label> </div>
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control rounded-3" placeholder="FF FF FF FF" name="uid_tarjeta"> <label for="floatingPassword">Código UID de Tarjeta</label>
+                        </div> <button class="w-100 mb-2 btn btn-lg rounded-3 btn-info" type="submit">Guardar Tarjeta UID</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--ELIMINAR TARJETA-->
+    <div class="modal fade modal-sheet p-4 py-md-5" tabindex="-1" role="dialog" id="modal-delete">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-4 shadow">
+                <div class="modal-header p-5 pb-4 border-bottom-0">
+                    <h1 class="fw-bold mb-0 fs-2">Eliminar usuario (Tarjeta NFC) </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-5 pt-0">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete">
+                        <label >Selecciona el usuario/tarjeta a eliminar</label>
+                        <select name="tarjeta_id" class="form-select my-3" aria-label="Seleccionador">
+                            <option selected>Selecciona al que desee eliminar</option>
+                            {% for tarjeta in tarjetas %}
+                                <option value="{{ tarjeta.id }}"> {{ tarjeta.nombre_usuario }} (UID: {{ tarjeta.codigo_uid }}) </option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-danger">Eliminar usuario</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
     <!--Footer-->
     <div class="container-fluid" style="background-color: rgb(69, 46, 90, 0.2); height: 10vh;">
@@ -153,5 +200,6 @@
         </div>
 
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
 </html>
