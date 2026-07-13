@@ -1,0 +1,36 @@
+body { 
+    background-color: rgb(30, 16, 78);
+    
+}
+.bg-body-tertiary {
+    --bs-bg-opacity: 1;
+    background-color: rgb(255, 200, 92)!important;
+}
+
+.portada {
+    background-color: rgb(69, 46, 90, 0.45);
+}
+
+.TITULO {
+    color: rgb(255, 200, 92)!important;
+    font-family: "Montenegrin Gothic One";
+}
+
+.descripcion {
+    color: whitesmoke;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.montenegrin-gothic-one-regular {
+    font-family: "Montenegrin Gothic One", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.border-bottom {
+    border-bottom: 2px solid rgb(255, 101, 63) !important ;
+    
+}
+
+.border {
+    border: 2px solid rgb(255, 101, 63) !important;
+}
