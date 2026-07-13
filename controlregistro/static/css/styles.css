@@ -34,3 +34,21 @@ body {
 .border {
     border: 2px solid rgb(255, 101, 63) !important;
 }
+
+.btn-info {
+    --bs-btn-bg: rgb(255, 101, 63) !important;
+    
+    --bs-btn-color: whitesmoke;
+
+    --bs-btn-border-color: rgb(30, 16, 78);
+
+    --bs-btn-hover-bg: rgb(255, 200, 92);
+
+    --bs-btn-hover-border-color: rgb(255, 200, 92);
+}
+
+.text-body-secondary {
+    --bs-text-opacity: 1;
+    color: whitesmoke !important;
+    font-family: "Montenegrin Gothic One";
+}

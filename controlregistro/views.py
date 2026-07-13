@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.http import JsonResponse
+from django.core.paginator import Paginator
 from .models import TarjetaRFID, RegistroAcceso
 # Create your views here.
 
@@ -18,8 +19,22 @@ def home(request):
     # Obtenemos las tarjetas para mostrarlas en tu index.html
     tarjetas = TarjetaRFID.objects.all()
     
+    lista_registros = RegistroAcceso.objects.all().order_by('-fecha_hora')
+    
+    # 2. Le decimos a Django que los divida de 7 en 7
+    paginador = Paginator(lista_registros, 7)
+    
+    # 3. Obtenemos el número de página actual desde la URL (ej: /?page=2). Si no hay, usa la 1.
+    page_number = request.GET.get('page')
+    page_obj = paginador.get_page(page_number)
+    
+    contexto = {
+        'tarjetas': tarjetas,
+        'page_obj': page_obj, 
+    }
+    
     # Renderizamos tu plantilla index.html
-    return render(request, 'index.html', {'tarjetas': tarjetas})
+    return render(request, 'index.html', contexto)
 
 # Esta vista se mantiene igual, es la API para la actualización en vivo
 def api_registros(request):
