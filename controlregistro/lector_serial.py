@@ -4,10 +4,10 @@ import threading
 from django.utils import timezone
 
 def iniciar_lector():
-    # Importamos los modelos AQUÍ ADENTRO para evitar errores de carga de Django
+    # Importe de modelos aqui para evitar errores de carga de Django
     from controlregistro.models import TarjetaRFID, RegistroAcceso 
     
-    # IMPORTANTE: Cambia esto por el puerto de tu Mac M1 (ej. '/dev/cu.usbmodem14101')
+    # puerto serial ajustado a mi laptop
     PUERTO_SERIAL = '/dev/cu.usbmodem11401' 
     BAUD_RATE = 9600
 
@@ -34,6 +34,6 @@ def iniciar_lector():
         print(f"Error de conexión serial: {e}")
 
 def iniciar_hilo_serial():
-    # Creamos un hilo cierre para que se cierre automáticamente al detener runserver
+    #  hilo cierre para que se cierre automáticamente al detener runserver
     hilo = threading.Thread(target=iniciar_lector, daemon=True)
     hilo.start()
